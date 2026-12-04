@@ -1,0 +1,19 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Caché de descargas (los datos completos de UCI nunca van al repositorio)
+datos/cache/
+*.parcial
+
+# Salidas que dejan los notebooks al ejecutarse
+notebooks/salidas/
+salidas/
+
+# Sistema
+.DS_Store
+.env

@@ -1,0 +1,55 @@
+[project]
+name = "ady1100-preprocesamiento-datos"
+version = "2027.1.0"
+description = "Material docente propio de ADY1100 Preprocesamiento de Datos — Duoc UC, semestre 2027-1"
+readme = "README.md"
+requires-python = ">=3.11.5"
+license = { text = "CC-BY-NC-SA-4.0 (material) y MIT (código); ver LICENSE y LICENSE-CODE" }
+authors = [{ name = "Giocrisrai Godoy Bonillo", email = "gi.godoy@profesor.duoc.cl" }]
+
+# Mínimos actuales (diciembre 2026). pandas 3 trae Copy-on-Write y el dtype `str`
+# por defecto: el material lo enseña de forma explícita. En Google Colab (pandas 2.x)
+# la celda de preparación activa las mismas opciones para obtener el mismo comportamiento.
+dependencies = [
+    "pandas>=3.0",
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
+    "seaborn>=0.13.2",
+    "scikit-learn>=1.6",
+    "pyarrow>=18.0",
+    "pandera>=0.24",
+    "polars>=1.20",
+    "duckdb>=1.2",
+    "missingno>=0.5.2",
+]
+
+[dependency-groups]
+# Herramientas de trabajo, no de la asignatura. `uv sync` las instala por defecto.
+dev = [
+    "pytest>=9.0",
+    "ruff>=0.15",
+    "jupyterlab>=4.5",
+    "nbconvert>=7.17",
+    "ipykernel>=7.0",
+]
+
+[tool.uv]
+package = false          # repositorio de material docente, no una librería instalable
+# El lock se resuelve solo para Python 3.11.5+ (igual que en MLY1101).
+environments = ["python_full_version >= '3.11.5'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "herramientas"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]  # los .ipynb son artefactos generados (conserva .venv, etc.)
+
+[tool.ruff.lint]
+# E501 queda fuera: las celdas de los módulos `contenido_*.py` contienen tablas Markdown
+# que no se pueden partir sin romper cómo se ven en el notebook.
+select = ["E4", "E7", "E9", "F", "I", "W", "UP", "B"]

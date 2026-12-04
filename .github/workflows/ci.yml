@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    name: Lint y tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+      # Los tests nunca usan la red (tests/conftest.py también lo fija).
+      ADY_SIN_RED: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v10.4.2  # setup-uv no publica tag "v10" móvil: se fija la versión
+        with:
+          enable-cache: true
+
+      - name: Instalar Python del repositorio y dependencias (uv.lock)
+        run: |
+          uv python install
+          uv sync --frozen
+
+      - name: Lint (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Tests (pytest, sin red)
+        run: uv run pytest
