@@ -56,7 +56,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
-      - run: uv sync --locked
+      - run: uv sync --frozen
       # Versión exacta de pandas en Colab (revisada el 4-dic-2026): con "2.x" a secas se
       # instalaba 2.3 y no aparecían fallos que sí ocurren en Colab.
       - name: Tests con la versión de pandas de Colab
