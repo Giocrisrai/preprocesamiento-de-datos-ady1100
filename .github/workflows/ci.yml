@@ -42,3 +42,24 @@ jobs:
 
       - name: Tests (pytest, sin red)
         run: uv run pytest
+
+  colab:
+    name: Notebooks con pandas 2.2.3 (como Colab)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ADY_SIN_RED: "1"
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      # Versión exacta de pandas en Colab (revisada el 4-dic-2026): con "2.x" a secas se
+      # instalaba 2.3 y no aparecían fallos que sí ocurren en Colab.
+      - name: Tests con la versión de pandas de Colab
+        run: uv run --with "pandas==2.2.3" --with "numpy<2.3" pytest -o filterwarnings=
+      - name: Notebooks del alumno hasta su primer TODO con la versión de pandas de Colab
+        run: uv run --with "pandas==2.2.3" --with "numpy<2.3" python tests/alumnos_hasta_todo.py
