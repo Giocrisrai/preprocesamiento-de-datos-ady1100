@@ -36,8 +36,6 @@ dev = [
 
 [tool.uv]
 package = false          # repositorio de material docente, no una librería instalable
-# El lock se resuelve solo para Python 3.11.5+ (igual que en MLY1101).
-environments = ["python_full_version >= '3.11.5'"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
