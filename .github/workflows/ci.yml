@@ -24,9 +24,9 @@ jobs:
       # Los tests nunca usan la red (tests/conftest.py también lo fija).
       ADY_SIN_RED: "1"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
-      - uses: astral-sh/setup-uv@v10.4.2  # setup-uv no publica tag "v10" móvil: se fija la versión
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2  # setup-uv no publica tag "v10" móvil: se fija la versión
         with:
           enable-cache: true
 
@@ -52,8 +52,8 @@ jobs:
       MPLBACKEND: Agg
       OMP_NUM_THREADS: "2"
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - run: uv sync --frozen
